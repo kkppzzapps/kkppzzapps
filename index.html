@@ -1,1628 +1,1835 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8faf9">
-    <meta name="google-adsense-account" content="ca-pub-5411240932964418">
-
-    <meta name="description" content="KKPPZZ Apps is an independent digital studio building mobile applications, websites and digital experiences.">
-    <meta name="keywords" content="KKPPZZ Apps, app development, website development, mobile apps, web development">
-    <meta name="author" content="KKPPZZ Apps">
-
-    <title>KKPPZZ Apps | Apps, Websites & Digital Experiences</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5411240932964418" crossorigin="anonymous"></script>
-
-    <style>
-        :root {
-            --bg: #f8faf9;
-            --surface: #ffffff;
-            --surface-soft: #f0f4f1;
-            --text: #17231c;
-            --muted: #69766e;
-            --green: #176b45;
-            --green-dark: #105237;
-            --green-light: #e6f3eb;
-            --border: #e5ebe6;
-            --shadow: 0 12px 40px rgba(24, 55, 37, 0.07);
-            --radius: 20px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 95px;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            font: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1160px, calc(100% - 48px));
-            margin: auto;
-        }
-
-        .section {
-            padding: 100px 0;
-        }
-
-        .section-heading {
-            max-width: 650px;
-            margin-bottom: 44px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 24px;
-            height: 2px;
-            background: var(--green);
-        }
-
-        .section-heading h2 {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(30px, 4vw, 43px);
-            line-height: 1.2;
-            letter-spacing: -1.5px;
-            margin-bottom: 14px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 16px;
-        }
-
-        /* HEADER */
-
-        .main-header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(248, 250, 249, 0.92);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(229, 235, 230, 0.9);
-        }
-
-        .navbar {
-            height: 78px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-        }
-
-        .brand img {
-            width: 43px;
-            height: 43px;
-            object-fit: cover;
-            border-radius: 11px;
-        }
-
-        .brand-name {
-            font-family: 'Manrope', sans-serif;
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: -0.7px;
-        }
-
-        .brand-name span {
-            color: var(--green);
-        }
-
-        .brand small {
-            display: block;
-            font-size: 10px;
-            color: var(--muted);
-            letter-spacing: 1.4px;
-            font-weight: 700;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 31px;
-        }
-
-        .nav-links a {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--muted);
-            transition: color .2s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--green);
-        }
-
-        .nav-contact {
-            padding: 11px 20px;
-            border-radius: 9px;
-            color: white !important;
-            background: var(--green);
-        }
-
-        .nav-contact:hover {
-            background: var(--green-dark);
-        }
-
-        .menu-toggle {
-            display: none;
-            border: 1px solid var(--border);
-            background: white;
-            width: 43px;
-            height: 43px;
-            border-radius: 10px;
-            cursor: pointer;
-            color: var(--text);
-            font-size: 21px;
-        }
-
-        /* BUTTONS */
-
-        .btn {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 9px;
-            padding: 14px 23px;
-            background: var(--green);
-            color: white;
-            border: 1px solid var(--green);
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            transition: .25s ease;
-        }
-
-        .btn:hover {
-            background: var(--green-dark);
-            border-color: var(--green-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 9px 22px rgba(23, 107, 69, .17);
-        }
-
-        .btn-outline {
-            color: var(--text);
-            background: white;
-            border-color: var(--border);
-        }
-
-        .btn-outline:hover {
-            background: var(--surface-soft);
-            color: var(--green);
-            border-color: var(--green);
-            box-shadow: none;
-        }
-
-        /* HERO */
-.hero {
-    padding: 105px 0 90px;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 12% 18%, rgba(36, 99, 235, .10), transparent 42%),
-        radial-gradient(ellipse at 88% 75%, rgba(23, 107, 69, .11), transparent 42%),
-        linear-gradient(135deg, #f5f9ff 0%, #f7fbf8 50%, #f0f6ff 100%);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    border: 1px solid rgba(36, 99, 235, .10);
-    top: -180px;
-    right: -100px;
-    pointer-events: none;
-}
-
-        .hero::after {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    border: 1px solid rgba(23, 107, 69, .10);
-    bottom: -180px;
-    left: -100px;
-    pointer-events: none;
-}
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.15fr .85fr;
-            align-items: center;
-            gap: 65px;
-            position: relative;
-        }
-
-        .hero-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            background: var(--green-light);
-            color: var(--green-dark);
-            padding: 8px 13px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 25px;
-        }
-
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #24a366;
-            box-shadow: 0 0 0 4px rgba(36, 163, 102, .12);
-        }
-
-        .hero h1 {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(43px, 5.5vw, 67px);
-            line-height: 1.13;
-            letter-spacing: -3.5px;
-            margin-bottom: 23px;
-            max-width: 670px;
-        }
-
-        .hero h1 span {
-            color: var(--green);
-        }
-
-        .hero-description {
-            font-size: 17px;
-            color: var(--muted);
-            max-width: 535px;
-            margin-bottom: 31px;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .hero-note {
-            margin-top: 33px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .hero-visual {
-    background:
-        radial-gradient(circle at 20% 20%, rgba(36, 99, 235, .13), transparent 45%),
-        linear-gradient(145deg, #e8f0ff, #e6f4eb);
-    border: 1px solid #dce5f5;
-    border-radius: 28px;
-    min-height: 390px;
-    padding: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-        .hero-logo {
-            width: 175px;
-            height: 175px;
-            border-radius: 36px;
-            object-fit: cover;
-            box-shadow: 0 22px 55px rgba(26, 76, 47, .17);
-        }
-
-        .floating-card {
-            position: absolute;
-            background: white;
-            border: 1px solid rgba(255,255,255,.9);
-            border-radius: 13px;
-            padding: 13px 17px;
-            box-shadow: var(--shadow);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .floating-card.top {
-            top: 33px;
-            left: -22px;
-        }
-
-        .floating-card.bottom {
-            bottom: 32px;
-            right: -20px;
-        }
-
-        .floating-card span {
-            display: block;
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 500;
-        }
-
-        /* TRUST STRIP */
-
-        .trust-strip {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            background: white;
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 25px 0;
-        }
-
-        .trust-item {
-            text-align: center;
-            padding: 5px 15px;
-            border-right: 1px solid var(--border);
-        }
-
-        .trust-item:last-child {
-            border: none;
-        }
-
-        .trust-item strong {
-            font-family: 'Manrope', sans-serif;
-            font-size: 15px;
-        }
-
-        .trust-item p {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 3px;
-        }
-
-        /* PROJECTS */
-
-        .projects-section {
-            background: white;
-        }
-
-        .project-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .filter-btn {
-            border: 1px solid var(--border);
-            background: white;
-            color: var(--muted);
-            padding: 9px 17px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: var(--green);
-            color: white;
-            border-color: var(--green);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .project-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            transition: transform .3s, box-shadow .3s, border-color .3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: #c6ddce;
-            box-shadow: var(--shadow);
-        }
-
-        .project-card.hidden {
-            display: none;
-        }
-
-        .project-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .project-icon {
-            width: 75px;
-            height: 75px;
-            border-radius: 18px;
-            object-fit: cover;
-            border: 1px solid var(--border);
-            background: var(--surface-soft);
-        }
-
-        .project-type {
-            font-size: 10px;
-            font-weight: 800;
-            color: var(--green);
-            background: var(--green-light);
-            border-radius: 30px;
-            padding: 7px 11px;
-            white-space: nowrap;
-        }
-
-        .project-card h3 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 20px;
-            letter-spacing: -.5px;
-            margin-bottom: 9px;
-        }
-
-        .project-card > p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-bottom: 23px;
-        }
-
-        .project-tags span {
-            background: var(--surface-soft);
-            color: #59665d;
-            border-radius: 5px;
-            padding: 5px 9px;
-            font-size: 10px;
-            font-weight: 600;
-        }
-
-        .project-action {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            border-top: 1px solid var(--border);
-            padding-top: 17px;
-        }
-
-        .project-action a {
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .project-action a:hover {
-            color: var(--green-dark);
-        }
-
-        .project-status {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 600;
-        }
-
-        /* SERVICES */
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .service-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            padding: 28px;
-            transition: .25s;
-        }
-
-        .service-card:hover {
-            border-color: #b9d8c3;
-            transform: translateY(-4px);
-        }
-
-        .service-icon {
-            width: 49px;
-            height: 49px;
-            background: var(--green-light);
-            color: var(--green);
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 22px;
-            margin-bottom: 22px;
-        }
-
-        .service-card h3 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 17px;
-            margin-bottom: 9px;
-        }
-
-        .service-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        /* ABOUT */
-
-        .about-section {
-            background: white;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: .8fr 1.2fr;
-            gap: 65px;
-            align-items: center;
-        }
-
-        .about-mark {
-            background: var(--surface-soft);
-            border-radius: 24px;
-            min-height: 290px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--border);
-        }
-
-        .about-mark img {
-            width: 135px;
-            height: 135px;
-            object-fit: cover;
-            border-radius: 28px;
-        }
-
-        .about-content h2 {
-            font-family: 'Manrope', sans-serif;
-            font-size: 36px;
-            line-height: 1.2;
-            letter-spacing: -1.3px;
-            margin-bottom: 18px;
-        }
-
-        .about-content p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 13px;
-        }
-
-        .about-points {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px 20px;
-            margin-top: 23px;
-        }
-
-        .about-points span {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--green);
-        }
-
-        /* CONTACT */
-
-        .contact-section {
-            padding: 90px 0;
-        }
-
-        .contact-box {
-            background: #123e2a;
-            color: white;
-            border-radius: 25px;
-            padding: 55px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 35px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-box::after {
-            content: "";
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: rgba(255,255,255,.055);
-            border-radius: 50%;
-            right: 15%;
-            top: -180px;
-        }
-
-        .contact-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-content .eyebrow {
-            color: #a9ddbc;
-        }
-
-        .contact-content .eyebrow::before {
-            background: #a9ddbc;
-        }
-
-        .contact-content h2 {
-            font-family: 'Manrope', sans-serif;
-            font-size: clamp(28px, 4vw, 42px);
-            line-height: 1.2;
-            margin-bottom: 13px;
-        }
-
-        .contact-content p {
-            color: #c1d5c8;
-            font-size: 14px;
-            max-width: 510px;
-        }
-
-        .contact-box .btn {
-            background: white;
-            color: var(--green-dark);
-            border-color: white;
-            white-space: nowrap;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-box .btn:hover {
-            background: #e8f3eb;
-        }
-
-        /* FOOTER */
-
-        .main-footer {
-            background: white;
-            border-top: 1px solid var(--border);
-            padding: 45px 0 22px;
-        }
-
-        .footer-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 35px;
-            padding-bottom: 35px;
-        }
-
-        .footer-brand p {
-            color: var(--muted);
-            font-size: 12px;
-            max-width: 300px;
-            margin-top: 13px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .footer-links a:hover {
-            color: var(--green);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .social-links a {
-            width: 37px;
-            height: 37px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 800;
-            transition: .2s;
-        }
-
-        .social-links a:hover {
-            color: var(--green);
-            border-color: var(--green);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        .footer-bottom a {
-            color: var(--green);
-        }
-
-        /* ANIMATIONS */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .7s ease, transform .7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        /* RESPONSIVE */
-
-        @media (max-width: 900px) {
-            .hero-grid {
-                grid-template-columns: 1fr 0.8fr;
-                gap: 35px;
-            }
-
-            .projects-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-grid {
-                gap: 35px;
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .container {
-                width: min(100% - 32px, 520px);
-            }
-
-            .section {
-                padding: 72px 0;
-            }
-
-            .navbar {
-                height: 68px;
-            }
-
-            .brand img {
-                width: 38px;
-                height: 38px;
-            }
-
-            .brand-name {
-                font-size: 16px;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 68px;
-                left: 0;
-                right: 0;
-                background: white;
-                padding: 20px 24px 25px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 15px 25px rgba(0,0,0,.05);
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-links a {
-                padding: 12px 0;
-            }
-
-            .nav-contact {
-                text-align: center;
-                margin-top: 8px;
-            }
-
-            .hero {
-                padding: 75px 0 65px;
-            }
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 45px;
-            }
-
-            .hero h1 {
-                font-size: clamp(40px, 11vw, 55px);
-            }
-
-            .hero-description {
-                font-size: 15px;
-            }
-
-            .hero-visual {
-                min-height: 300px;
-                margin: 0 12px;
-            }
-
-            .hero-logo {
-                width: 140px;
-                height: 140px;
-            }
-
-            .floating-card.top {
-                left: -12px;
-            }
-
-            .floating-card.bottom {
-                right: -12px;
-            }
-
-            .trust-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .trust-item {
-                border: none;
-                border-bottom: 1px solid var(--border);
-                padding: 10px;
-            }
-
-            .trust-item:last-child {
-                border: none;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .project-card {
-                padding: 22px;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .about-mark {
-                min-height: 220px;
-            }
-
-            .about-content h2 {
-                font-size: 30px;
-            }
-
-            .contact-box {
-                padding: 35px 25px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .footer-top {
-                flex-direction: column;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf9">
+
+  <title>KKPPZZ Apps | Digital Products & Web Solutions</title>
+  <meta name="description" content="KKPPZZ Apps is an independent digital studio building useful apps, websites and digital experiences.">
+  <meta name="author" content="KKPPZZ Apps">
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-5411240932964418">
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5411240932964418"
+    crossorigin="anonymous"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #16a36a;
+      --green-dark: #087c4c;
+      --green-light: #e8f8ef;
+      --blue: #2878e5;
+      --blue-dark: #155bb8;
+      --blue-light: #eaf3ff;
+      --dark: #14231e;
+      --text: #34443d;
+      --muted: #718078;
+      --bg: #f7faf9;
+      --white: #ffffff;
+      --border: #e5ece8;
+      --shadow: 0 15px 45px rgba(20, 50, 36, 0.08);
+      --radius: 20px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Manrope', sans-serif;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 50px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 13px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(220, 232, 225, 0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 11px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      color: #53635b;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta {
+      background: var(--dark);
+      color: white !important;
+      padding: 11px 19px;
+      border-radius: 10px;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-dark);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 27px;
+      color: var(--dark);
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 23px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: white;
+      border-color: var(--border);
+      color: var(--dark);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    /* HOME / HERO */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 8% 15%, rgba(22, 163, 106, 0.17), transparent 38%),
+        radial-gradient(ellipse at 90% 20%, rgba(40, 120, 229, 0.16), transparent 38%),
+        linear-gradient(135deg, #f2fbf5 0%, #f5f9ff 55%, #f8fbfa 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(22, 163, 106, 0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 470px;
+      height: 470px;
+      right: -120px;
+      top: -150px;
+    }
+
+    .hero::after {
+      width: 330px;
+      height: 330px;
+      right: -45px;
+      top: -80px;
+      border-color: rgba(40, 120, 229, 0.13);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+      padding: 80px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid #dcece3;
+      border-radius: 50px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 23px;
+    }
+
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(39px, 5.3vw, 65px);
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .hero-description {
+      max-width: 570px;
+      color: #64746c;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .hero-visual {
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-logo-card {
+      width: 255px;
+      height: 255px;
+      border-radius: 45px;
+      background: linear-gradient(145deg, #ffffff, #eaf7f0);
+      box-shadow: 0 30px 80px rgba(30, 100, 65, 0.17);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-5deg);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .hero-logo-card img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      border-radius: 25px;
+    }
+
+    .floating-label {
+      position: absolute;
+      background: white;
+      padding: 13px 17px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .floating-one {
+      top: 35px;
+      right: 0;
+    }
+
+    .floating-two {
+      bottom: 35px;
+      left: 0;
+      color: var(--blue-dark);
+    }
+
+    /* PROJECTS */
+
+    .projects-section {
+      background: #ffffff;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 10px 19px;
+      border-radius: 50px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: #d5e9dd;
+    }
+
+    .project-top {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff9f3, #edf4ff);
+      padding: 20px;
+    }
+
+    .project-icon {
+      width: 105px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 23px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+    }
+
+    .project-icon.transparent-logo {
+      object-fit: contain;
+      padding: 9px;
+      background: #fff;
+      border: 1px solid #e8ecef;
+      box-shadow: none;
+    }
+
+    .project-content {
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-category {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 9px;
+    }
+
+    .project-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .project-status {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .project-action a {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .project-action a:hover {
+      color: var(--green-dark);
+    }
+
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-icon {
+      width: 17px;
+      height: 17px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .more-card {
+      background: linear-gradient(145deg, #f0f8ff, #effaf3);
+      border: 1px dashed #b8d8c6;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 340px;
+      padding: 30px;
+    }
+
+    .more-symbol {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--blue);
+      font-size: 35px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .more-card p {
+      max-width: 250px;
+      margin: 12px 0 0;
+    }
+
+    /* PROJECT INQUIRY */
+
+    .inquiry-section {
+      background:
+        radial-gradient(circle at 0% 100%, rgba(22,163,106,0.09), transparent 35%),
+        radial-gradient(circle at 100% 0%, rgba(40,120,229,0.10), transparent 35%),
+        #f5f9f7;
+    }
+
+    .inquiry-wrapper {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .inquiry-intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .inquiry-intro h2 {
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .inquiry-intro p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .inquiry-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dfe8e3;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfdfc;
+      color: var(--dark);
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,120,229,0.09);
+    }
+
+    .form-group textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .inquiry-actions {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 7px;
+    }
+
+    .inquiry-actions button {
+      width: 100%;
+    }
+
+    .form-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      background: white;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 45px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #53635b;
+    }
+
+    .trust-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-radius: 10px;
+      font-size: 17px;
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      background: #f7faf9;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 15px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 21px;
+    }
+
+    .service-card:nth-child(2) .service-icon {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 11px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* ABOUT */
+
+    .about-section {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 330px;
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(22,163,106,0.2), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(40,120,229,0.2), transparent 40%),
+        linear-gradient(135deg, #eff9f2, #edf4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+    }
+
+    .about-visual img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(20,60,40,0.12);
+    }
+
+    .about-content .section-tag {
+      margin-bottom: 16px;
+    }
+
+    .about-content h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .about-point {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .about-point span {
+      color: var(--green);
+      margin-right: 7px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: linear-gradient(120deg, #102d22, #123c55);
+      color: white;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      color: white;
+      font-size: clamp(30px, 4vw, 43px);
+      margin-bottom: 14px;
+    }
+
+    .contact-section p {
+      color: #c5d8d0;
+      max-width: 570px;
+      margin: 0 auto 27px;
+      font-size: 15px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .contact-section .btn-outline {
+      background: transparent;
+      color: white;
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .contact-section .btn-outline:hover {
+      background: white;
+      color: var(--dark);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0c1d17;
+      color: #c2d0c9;
+      padding: 35px 0 22px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-brand {
+      color: white;
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      color: #36c78b;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 19px;
+    }
+
+    .social-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: #c2d0c9;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: #4bd99b;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 12px;
+      color: #8da198;
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr 0.75fr;
+        gap: 25px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+
+      .nav-links {
+        gap: 17px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        height: 70px;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5% 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.06);
+      }
+
+      .nav-links.mobile-active {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 13px 0;
+      }
+
+      .nav-cta {
+        display: inline-block !important;
+        text-align: center;
+        margin-top: 7px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 70px 0 50px;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 280px;
+      }
+
+      .hero-logo-card {
+        width: 205px;
+        height: 205px;
+      }
+
+      .floating-one {
+        right: 5%;
+      }
+
+      .floating-two {
+        left: 5%;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 260px;
+      }
+
+      .trust-items {
+        gap: 20px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: 91%;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .projects-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-top {
+        height: 160px;
+      }
+
+      .inquiry-wrapper {
+        padding: 24px 18px;
+      }
+
+      .inquiry-form {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .inquiry-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .form-note {
+        grid-column: auto;
+      }
+
+      .about-points {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .social-links {
+        gap: 14px;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
 
-    <header class="main-header">
-        <div class="container navbar">
+      <a href="#home" class="brand">
+        <img src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg" alt="KKPPZZ Apps logo">
+        KKPPZZ Apps
+      </a>
 
-            <a href="#home" class="brand">
-                <img src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg"
-                     alt="KKPPZZ Apps logo">
-                <div>
-                    <div class="brand-name">KKPPZZ <span>Apps</span></div>
-                    <small>DIGITAL STUDIO</small>
-                </div>
-            </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation menu"
-                    aria-expanded="false"
-                    aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk ↗</a></li>
+      </ul>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#projects">Our Work</a>
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
-                <a href="#contact" class="nav-contact">Let's Talk ↗</a>
-            </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+
+        <div class="hero-content reveal">
+
+          <div class="hero-badge">
+            <span></span>
+            INDEPENDENT DIGITAL STUDIO
+          </div>
+
+          <h1>
+            Ideas into<br>
+            <span class="gradient-text">Digital Reality.</span>
+          </h1>
+
+          <p class="hero-description">
+            We build useful apps, modern websites and digital experiences.
+            From independent products to business solutions, we turn ideas
+            into things people can actually use.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-green">Explore Projects ↗</a>
+            <a href="#inquiry" class="btn btn-outline">Start a Project</a>
+          </div>
 
         </div>
-    </header>
 
+        <div class="hero-visual reveal">
 
-    <main>
+          <div class="hero-logo-card">
+            <img src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg" alt="KKPPZZ Apps">
+          </div>
 
-        <!-- HERO -->
+          <div class="floating-label floating-one">
+            ✦ Apps & Websites
+          </div>
 
-        <section class="hero" id="home">
-            <div class="container hero-grid">
+          <div class="floating-label floating-two">
+            ⚡ Ideas that work
+          </div>
 
-                <div class="hero-content reveal">
-
-                    <div class="hero-label">
-                        <span class="status-dot"></span>
-                        Independent App & Web Development Studio
-                    </div>
-
-                    <h1>
-                        Ideas into <span>Digital</span> Experiences.
-                    </h1>
-
-                    <p class="hero-description">
-                        We build mobile applications and modern websites
-                        that bring ideas to life. Explore our products,
-                        projects and digital solutions.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn">
-                            Explore Our Work →
-                        </a>
-
-                        <a href="#contact" class="btn btn-outline">
-                            Get in Touch
-                        </a>
-                    </div>
-
-                    <p class="hero-note">
-                        Mobile Applications &nbsp;·&nbsp;
-                        Website Development &nbsp;·&nbsp;
-                        Digital Products
-                    </p>
-
-                </div>
-
-                <div class="hero-visual reveal">
-
-                    <div class="floating-card top">
-                        Mobile Applications
-                        <span>Our published products</span>
-                    </div>
-
-                    <img class="hero-logo"
-                         src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg"
-                         alt="KKPPZZ Apps studio logo">
-
-                    <div class="floating-card bottom">
-                        Web Development
-                        <span>Business websites & digital experiences</span>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-
-
-
-        
-        <section class="section projects-section" id="projects">
-            <div class="container">
-
-                <div class="section-heading reveal">
-                    <span class="eyebrow">Selected Projects</span>
-                    <h2>Things we've built.</h2>
-                    <p>
-                        A collection of our mobile applications,
-                        independent products and web development work.
-                    </p>
-                </div>
-
-                <div class="project-tabs reveal">
-                    <button class="filter-btn active" data-filter="all">All Projects</button>
-                    <button class="filter-btn" data-filter="app">Mobile Apps</button>
-                    <button class="filter-btn" data-filter="web">Web Projects</button>
-                </div>
-
-                <div class="projects-grid">
-
-                    <!-- AUCTION ROYALE -->
-
-                    <article class="project-card reveal" data-category="app">
-
-                        <div class="project-top">
-                            <img class="project-icon"
-                                 src="Images/Arlogokkppzz.png"
-                                 alt="Auction Royale logo">
-                            <span class="project-type">MOBILE APP</span>
-                        </div>
-
-                        <h3>Auction Royale</h3>
-
-                        <p>
-                            A cricket auction experience where users can
-                            explore player auctions and build their own
-                            dream teams.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Mobile App</span>
-                            <span>Google Play</span>
-                        </div>
-
-                        <div class="project-action">
-                            <span class="project-status">● Available on Play Store</span>
-                            <a href="https://play.google.com/store/apps/details?id=com.kkppzz.myapplication2"
-                               target="_blank" rel="noopener noreferrer">
-                                Google Play ↗
-                            </a>
-                        </div>
-
-                    </article>
-
-
-                    <!-- PERIODICA 3D -->
-
-                    <article class="project-card reveal" data-category="app">
-
-                        <div class="project-top">
-                            <img class="project-icon"
-                                 src="Images/periodica3dlogo.png"
-                                 alt="Periodica 3D logo">
-                            <span class="project-type">MOBILE APP</span>
-                        </div>
-
-                        <h3>Periodica 3D</h3>
-
-                        <p>
-                            An interactive 3D periodic table application
-                            designed to make exploring chemical elements
-                            more engaging.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>3D</span>
-                            <span>Google Play</span>
-                        </div>
-
-                        <div class="project-action">
-                            <span class="project-status">● Available on Play Store</span>
-                            <a href="https://play.google.com/store/apps/details?id=com.periodica.app&pcampaignid=web_share"
-                               target="_blank" rel="noopener noreferrer">
-                                Google Play ↗
-                            </a>
-                        </div>
-
-                    </article>
-
-
-                    <!-- CITY RUNNER -->
-
-                    <article class="project-card reveal" data-category="app">
-
-                        <div class="project-top">
-                            <img class="project-icon"
-                                 src="Images/CTM.png"
-                                 alt="City Runner Mobile logo">
-                            <span class="project-type">MOBILE GAME</span>
-                        </div>
-
-                        <h3>City Runner Mobile</h3>
-
-                        <p>
-                            An independent mobile gaming project
-                            showcasing our work in interactive
-                            application development.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Mobile</span>
-                            <span>Game</span>
-                            <span>Independent Project</span>
-                        </div>
-
-                        <div class="project-action">
-                            <span class="project-status">Project Available</span>
-                            <a href="https://kkppzzapps.github.io/cityrunnermobile/"
-                               target="_blank" rel="noopener noreferrer">
-                                Explore ↗
-                            </a>
-                        </div>
-
-                    </article>
-
-
-                    <!-- CRICKET OVERLAY -->
-
-                    <article class="project-card reveal" data-category="app">
-
-                        <div class="project-top">
-                            <img class="project-icon"
-                                 src="Images/Cr[1].png"
-                                 alt="Cricket Overlay logo">
-                            <span class="project-type">MOBILE APP</span>
-                        </div>
-
-                        <h3>Cricket Overlay</h3>
-
-                        <p>
-                            An upcoming application project.
-                            More information and availability
-                            will be announced later.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>Android</span>
-                            <span>Upcoming</span>
-                        </div>
-
-                        <div class="project-action">
-                            <span class="project-status">In Development</span>
-                            <span class="project-status">Coming Soon</span>
-                        </div>
-
-                    </article>
-
-
-                    <!-- VINAYAK KIRANA -->
-
-                    <article class="project-card reveal" data-category="web">
-
-                        <div class="project-top">
-                            <img class="project-icon"
-                                 src="Images/vinayakkirana.png"
-                                 alt="Vinayak Kirana project logo">
-                            <span class="project-type">WEB PROJECT</span>
-                        </div>
-
-                        <h3>Vinayak Kirana</h3>
-
-                        <p>
-                            A modern grocery store website concept
-                            featuring product categories, product
-                            discovery and an interactive shopping cart.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-
-                        
-<div class="project-action">
-    <span class="project-status">Website Project</span>
-    <a href="https://vinayak-kirana.vercel.app/"
-       target="_blank" rel="noopener noreferrer">
-        Visit Website ↗
-    </a>
-</div>
-
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-
-
-        <!-- TRUST STRIP -->
-
-        <div class="trust-strip">
-            <div class="container trust-grid">
-
-                <div class="trust-item">
-                    <strong>Mobile Applications</strong>
-                    <p>Published digital products</p>
-                </div>
-
-                <div class="trust-item">
-                    <strong>Web Development</strong>
-                    <p>Responsive business websites</p>
-                </div>
-
-                <div class="trust-item">
-                    <strong>Independent Studio</strong>
-                    <p>Ideas built into real products</p>
-                </div>
-
-            </div>
         </div>
 
-
-        <!-- PROJECTS -->
-
-        <!-- SERVICES -->
-
-        <section class="section" id="services">
-            <div class="container">
-
-                <div class="section-heading reveal">
-                    <span class="eyebrow">What We Do</span>
-                    <h2>Digital solutions for ideas and businesses.</h2>
-                    <p>
-                        From mobile applications to business websites,
-                        we focus on building useful and accessible
-                        digital experiences.
-                    </p>
-                </div>
-
-                <div class="services-grid">
-
-                    <div class="service-card reveal">
-                        <div class="service-icon">▣</div>
-                        <h3>Mobile App Development</h3>
-                        <p>
-                            Android application development focused
-                            on functionality, usability and performance.
-                        </p>
-                    </div>
-
-                    <div class="service-card reveal">
-                        <div class="service-icon">⌘</div>
-                        <h3>Website Development</h3>
-                        <p>
-                            Responsive websites for local businesses,
-                            shops, personal brands and small companies.
-                        </p>
-                    </div>
-
-                    <div class="service-card reveal">
-                        <div class="service-icon">✦</div>
-                        <h3>Digital Experiences</h3>
-                        <p>
-                            Interactive interfaces and independent
-                            digital products designed around real ideas.
-                        </p>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
+      </div>
+    </section>
 
 
-        <!-- ABOUT -->
+    <!-- PROJECTS - DIRECTLY AFTER HOME -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
 
-        <section class="section about-section" id="about">
-            <div class="container about-grid">
+        <div class="section-heading reveal">
+          <span class="section-tag">Our Work</span>
+          <h2>Projects & <span class="gradient-text">Products</span></h2>
+          <p>
+            A collection of digital products, experiments and web projects
+            developed under KKPPZZ Apps.
+          </p>
+        </div>
 
-                <div class="about-mark reveal">
-                    <img src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg"
-                         alt="KKPPZZ Apps logo">
-                </div>
+        <div class="filter-tabs reveal">
+          <button class="tab-btn active" data-filter="all">All Projects</button>
+          <button class="tab-btn" data-filter="website">Websites</button>
+          <button class="tab-btn" data-filter="app">Apps</button>
+          <button class="tab-btn" data-filter="game">Games</button>
+        </div>
 
-                <div class="about-content reveal">
-                    <span class="eyebrow">About KKPPZZ Apps</span>
+        <div class="projects-grid" id="projectsGrid">
 
-                    <h2>Small studio. Big ideas. Real projects.</h2>
+          <!-- VINAYAK KIRANA -->
+          <article class="project-card gallery-item reveal" data-category="website">
 
-                    <p>
-                        KKPPZZ Apps is an independent digital studio
-                        focused on creating mobile applications,
-                        websites and interactive digital products.
-                    </p>
-
-                    <p>
-                        We believe good digital products should be
-                        useful, accessible and thoughtfully designed.
-                        Our projects reflect our interest in turning
-                        ideas into working experiences.
-                    </p>
-
-                    <div class="about-points">
-                        <span>✓ Independent Development</span>
-                        <span>✓ Mobile & Web</span>
-                        <span>✓ User-focused Design</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- CONTACT -->
-
-        <section class="contact-section" id="contact">
-            <div class="container">
-
-                <div class="contact-box reveal">
-
-                    <div class="contact-content">
-                        <span class="eyebrow">Let's Work Together</span>
-
-                        <h2>Have an idea? Let's build it.</h2>
-
-                        <p>
-                            Looking for a website or a mobile application?
-                            Get in touch and tell us about your project.
-                        </p>
-                    </div>
-
-                    <a href="mailto:kkppzz.apps@gmail.com?subject=Project%20Enquiry"
-                       class="btn">
-                        Start a Conversation ↗
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer class="main-footer">
-        <div class="container">
-
-            <div class="footer-top">
-
-                <div class="footer-brand">
-                    <a href="#home" class="brand">
-                        <img src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg"
-                             alt="KKPPZZ Apps logo">
-                        <div>
-                            <div class="brand-name">KKPPZZ <span>Apps</span></div>
-                            <small>DIGITAL STUDIO</small>
-                        </div>
-                    </a>
-
-                    <p>
-                        Building mobile applications, websites
-                        and digital experiences.
-                    </p>
-
-                    <div class="social-links">
-
-                        <a href="https://www.instagram.com/kkppzz.apps/"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="Instagram">IG</a>
-
-                        <a href="https://www.youtube.com/@kkppzzapps"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="YouTube">YT</a>
-
-                        <a href="https://x.com/kkppzzapps?t=n0LZ-KZdS_-zs6ePQ0cTUQ&s=09"
-                           target="_blank" rel="noopener noreferrer"
-                           aria-label="X">X</a>
-
-                    </div>
-                </div>
-
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#services">Services</a>
-                    <a href="#about">About</a>
-                    <a href="mailto:kkppzz.apps@gmail.com">Email Us</a>
-                </div>
-
+            <div class="project-top">
+              <img
+                src="Images/vinayakkirana.png"
+                alt="Vinayak Kirana logo"
+                class="project-icon transparent-logo">
             </div>
 
-            <div class="footer-bottom">
-                <p>© <span id="currentYear"></span> KKPPZZ Apps. All Rights Reserved.</p>
-                <a href="#home">Back to top ↑</a>
+            <div class="project-content">
+              <span class="project-category">Website Project</span>
+              <h3>Vinayak Kirana</h3>
+              <p>
+                A modern grocery store website concept designed to make
+                product discovery and online shopping simple and convenient.
+              </p>
+
+              <div class="project-action">
+                <span class="project-status">Website Project</span>
+                <a href="https://vinayak-kirana.vercel.app/"
+                   target="_blank" rel="noopener noreferrer">
+                  Visit Website ↗
+                </a>
+              </div>
             </div>
+
+          </article>
+
+
+          <!-- AUCTION ROYALE -->
+          <article class="project-card gallery-item reveal" data-category="app">
+
+            <div class="project-top">
+              <img
+                src="Images/Arlogokkppzz.png"
+                alt="Auction Royale logo"
+                class="project-icon">
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Android Application</span>
+              <h3>Auction Royale</h3>
+              <p>
+                A cricket auction experience where users can explore player
+                auctions and build their dream teams.
+              </p>
+
+              <div class="project-action">
+                <span class="project-status">Available on Play Store</span>
+
+                <a class="play-link"
+                   href="https://play.google.com/store/apps/details?id=com.kkppzz.myapplication2"
+                   target="_blank" rel="noopener noreferrer">
+
+                  <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#34A853" d="M3 2.5v19l10-9.5z"/>
+                    <path fill="#4285F4" d="M3 2.5l12.5 7.2-2.5 2.3z"/>
+                    <path fill="#FBBC04" d="M13 12l2.5 2.3L3 21.5z"/>
+                    <path fill="#EA4335" d="M15.5 9.7L20 12l-4.5 2.3L13 12z"/>
+                  </svg>
+
+                  Google Play ↗
+                </a>
+              </div>
+            </div>
+
+          </article>
+
+
+          <!-- PERIODICA 3D -->
+          <article class="project-card gallery-item reveal" data-category="app">
+
+            <div class="project-top">
+              <img
+                src="Images/periodica3dlogo.png"
+                alt="Periodica 3D logo"
+                class="project-icon transparent-logo">
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Android Application</span>
+              <h3>Periodica 3D</h3>
+              <p>
+                An interactive 3D periodic table experience designed to make
+                exploring chemical elements more engaging.
+              </p>
+
+              <div class="project-action">
+                <span class="project-status">Available on Play Store</span>
+
+                <a class="play-link"
+                   href="https://play.google.com/store/apps/details?id=com.periodica.app&pcampaignid=web_share"
+                   target="_blank" rel="noopener noreferrer">
+
+                  <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#34A853" d="M3 2.5v19l10-9.5z"/>
+                    <path fill="#4285F4" d="M3 2.5l12.5 7.2-2.5 2.3z"/>
+                    <path fill="#FBBC04" d="M13 12l2.5 2.3L3 21.5z"/>
+                    <path fill="#EA4335" d="M15.5 9.7L20 12l-4.5 2.3L13 12z"/>
+                  </svg>
+
+                  Google Play ↗
+                </a>
+              </div>
+            </div>
+
+          </article>
+
+
+          <!-- CITY RUNNER MOBILE -->
+          <article class="project-card gallery-item reveal" data-category="game">
+
+            <div class="project-top">
+              <img
+                src="Images/CTM.png"
+                alt="City Runner Mobile logo"
+                class="project-icon">
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Mobile Game</span>
+              <h3>City Runner Mobile</h3>
+              <p>
+                An independent mobile gaming project focused on an engaging
+                running experience.
+              </p>
+
+              <div class="project-action">
+                <span class="project-status">Mobile Game</span>
+                <a href="https://kkppzzapps.github.io/cityrunnermobile/"
+                   target="_blank" rel="noopener noreferrer">
+                  Play / Explore ↗
+                </a>
+              </div>
+            </div>
+
+          </article>
+
+
+          <!-- CRICKET OVERLAY -->
+          <article class="project-card gallery-item reveal" data-category="app">
+
+            <div class="project-top">
+              <img
+                src="Images/Cr[1].png"
+                alt="Cricket Overlay logo"
+                class="project-icon">
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Application</span>
+              <h3>Cricket Overlay</h3>
+              <p>
+                An upcoming application concept focused on bringing useful
+                cricket information and overlay features together.
+              </p>
+
+              <div class="project-action">
+                <span class="project-status">Coming Soon</span>
+                <span class="project-status">In Development</span>
+              </div>
+            </div>
+
+          </article>
+
+
+          <!-- AND MORE -->
+          <article class="project-card more-card gallery-item reveal" data-category="all">
+
+            <div class="more-symbol">+</div>
+
+            <h3>And More...</h3>
+
+            <p>
+              More ideas, experiments and digital projects are in the works.
+              Stay connected to see what's next.
+            </p>
+
+          </article>
 
         </div>
-    </footer>
+
+      </div>
+    </section>
 
 
-    <script>
+    <!-- PROJECT INQUIRY -->
+    <section class="section inquiry-section" id="inquiry">
+      <div class="container">
 
-        // MOBILE NAVIGATION
+        <div class="inquiry-wrapper reveal">
 
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
+          <div class="inquiry-intro">
+            <span class="section-tag">Work With Us</span>
+            <h2>Have a <span class="gradient-text">Project Idea?</span></h2>
+            <p>
+              Tell us a little about your requirements.
+              We'll get in touch to discuss your project.
+            </p>
+          </div>
 
-        menuToggle.addEventListener("click", function () {
+          <form class="inquiry-form" id="inquiryForm">
 
-            const isOpen = navLinks.classList.toggle("open");
+            <div class="form-group">
+              <label for="clientName">Your Name *</label>
+              <input type="text" id="clientName" placeholder="Enter your name" required>
+            </div>
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
-            menuToggle.textContent = isOpen ? "×" : "☰";
+            <div class="form-group">
+              <label for="businessName">Business / Brand</label>
+              <input type="text" id="businessName" placeholder="Your business name">
+            </div>
+
+            <div class="form-group">
+              <label for="serviceRequired">Service Required *</label>
+              <select id="serviceRequired" required>
+                <option value="">Select a service</option>
+                <option value="Website Development">Website Development</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Android Application">Android Application</option>
+                <option value="UI / UX Design">UI / UX Design</option>
+                <option value="Other / Not Sure">Other / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Contact Number</label>
+              <input type="tel" id="clientPhone" placeholder="Your phone number">
+            </div>
+
+            <div class="form-group full">
+              <label for="projectDetails">Tell us about your project</label>
+              <textarea id="projectDetails" placeholder="Describe your idea, requirements or goals..."></textarea>
+            </div>
+
+            <div class="inquiry-actions">
+              <button type="submit" class="btn btn-green">
+                Send via WhatsApp ↗
+              </button>
+
+              <button type="button" class="btn btn-outline" id="emailEnquiry">
+                Send via Email ✉
+              </button>
+            </div>
+
+            <p class="form-note">
+              Your message will open in WhatsApp or your default email application.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-items">
+
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          Independent Studio
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">⌘</span>
+          Digital Products
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">↗</span>
+          Business Solutions
+        </div>
+
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          Continuous Innovation
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- SERVICES -->
+    <section class="section services-section" id="services">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-tag">What We Do</span>
+          <h2>Digital Solutions for <span class="gradient-text">Your Ideas</span></h2>
+          <p>
+            Practical digital solutions designed around your goals,
+            business and audience.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card reveal">
+            <div class="service-icon">⌘</div>
+            <h3>Website Development</h3>
+            <p>
+              Modern, responsive websites for businesses, brands,
+              portfolios and personal projects.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">▣</div>
+            <h3>App Development</h3>
+            <p>
+              Useful mobile application ideas transformed into
+              accessible digital products.
+            </p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">✧</div>
+            <h3>UI / UX Design</h3>
+            <p>
+              Clean interfaces and thoughtful user experiences
+              that make digital products easier to use.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-visual reveal">
+          <img
+            src="Images/WhatsApp Image 2025-11-20 at 9.49.53 PM.jpeg"
+            alt="KKPPZZ Apps">
+        </div>
+
+        <div class="about-content reveal">
+
+          <span class="section-tag">About KKPPZZ</span>
+
+          <h2>Building Digital Things That <span class="gradient-text">Matter.</span></h2>
+
+          <p>
+            KKPPZZ Apps is an independent digital studio focused on
+            creating applications, websites and useful digital experiences.
+          </p>
+
+          <p>
+            We believe good digital products should be practical,
+            accessible and thoughtfully designed. Our work ranges from
+            independent applications to website projects for businesses.
+          </p>
+
+          <p>
+            We're continuously exploring new ideas, improving our products
+            and building solutions that bring value to users.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point"><span>✓</span> User-focused approach</div>
+            <div class="about-point"><span>✓</span> Practical solutions</div>
+            <div class="about-point"><span>✓</span> Modern design</div>
+            <div class="about-point"><span>✓</span> Continuous improvement</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container reveal">
+
+        <span class="section-tag">Get In Touch</span>
+
+        <h2>Let's Build Something Together.</h2>
+
+        <p>
+          Have an idea, a business requirement or a project in mind?
+          Let's discuss how we can bring it to life.
+        </p>
+
+        <div class="contact-buttons">
+
+          <a href="#inquiry" class="btn btn-green">
+            Start a Project ↗
+          </a>
+
+          <a href="mailto:kkppzz.apps@gmail.com" class="btn btn-outline">
+            Email Us ✉
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div>
+          <div class="footer-brand">
+            KKPPZZ <span>Apps.</span>
+          </div>
+          <p style="font-size:12px; margin-top:6px;">
+            Ideas into digital reality.
+          </p>
+        </div>
+
+        <div class="social-links">
+
+          <a href="https://www.instagram.com/kkppzz.apps/"
+             target="_blank" rel="noopener noreferrer">Instagram</a>
+
+          <a href="https://www.youtube.com/@kkppzzapps"
+             target="_blank" rel="noopener noreferrer">YouTube</a>
+
+          <a href="https://x.com/kkppzzapps?t=n0LZ-KZdS_-zs6ePQ0cTUQ&s=09"
+             target="_blank" rel="noopener noreferrer">X</a>
+
+          <a href="mailto:kkppzz.apps@gmail.com">Email</a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> KKPPZZ Apps. All rights reserved.</p>
+        <p>Designed & developed by KKPPZZ Apps.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script>
+    // CURRENT YEAR
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+
+    // MOBILE NAVIGATION
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", function () {
+      navLinks.classList.toggle("mobile-active");
+
+      const isOpen = navLinks.classList.contains("mobile-active");
+      hamburger.setAttribute("aria-expanded", isOpen);
+      hamburger.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("mobile-active");
+        hamburger.textContent = "☰";
+        hamburger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+
+    // PROJECT FILTERS
+    const filterButtons = document.querySelectorAll(".tab-btn");
+    const projectCards = document.querySelectorAll(".gallery-item");
+
+    filterButtons.forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        filterButtons.forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const filterValue = button.getAttribute("data-filter");
+
+        projectCards.forEach(function (card) {
+
+          const category = card.getAttribute("data-category");
+
+          if (filterValue === "all" || category === filterValue) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
 
         });
 
-        // CLOSE MENU AFTER CLICKING A LINK
+      });
 
-        document.querySelectorAll(".nav-links a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("open");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.textContent = "☰";
-
-            });
-
-        });
+    });
 
 
-        // PROJECT CATEGORY FILTER
+    // SCROLL REVEAL ANIMATIONS
+    const revealElements = document.querySelectorAll(".reveal");
 
-        const filterButtons = document.querySelectorAll(".filter-btn");
-        const projectCards = document.querySelectorAll(".project-card");
+    const revealObserver = new IntersectionObserver(function (entries) {
 
-        filterButtons.forEach(function (button) {
+      entries.forEach(function (entry) {
 
-            button.addEventListener("click", function () {
-
-                const filter = button.dataset.filter;
-
-                filterButtons.forEach(function (btn) {
-                    btn.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                projectCards.forEach(function (card) {
-
-                    const category = card.dataset.category;
-
-                    if (filter === "all" || category === filter) {
-                        card.classList.remove("hidden");
-                    } else {
-                        card.classList.add("hidden");
-                    }
-
-                });
-
-            });
-
-        });
-
-
-        // SCROLL REVEAL ANIMATION
-
-        const revealElements = document.querySelectorAll(".reveal");
-
-        if ("IntersectionObserver" in window) {
-
-            const observer = new IntersectionObserver(function (entries, observer) {
-
-                entries.forEach(function (entry) {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            }, {
-                threshold: 0.12
-            });
-
-            revealElements.forEach(function (element) {
-                observer.observe(element);
-            });
-
-        } else {
-
-            revealElements.forEach(function (element) {
-                element.classList.add("visible");
-            });
-
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target);
         }
 
+      });
 
-        // AUTOMATIC COPYRIGHT YEAR
+    }, {
+      threshold: 0.12
+    });
 
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
 
 
-        console.log("Welcome to KKPPZZ Apps Digital Studio!");
+    // GET PROJECT ENQUIRY DETAILS
+    function getEnquiryDetails() {
 
-    </script>
+      const name = document.getElementById("clientName").value.trim();
+      const business = document.getElementById("businessName").value.trim();
+      const service = document.getElementById("serviceRequired").value;
+      const phone = document.getElementById("clientPhone").value.trim();
+      const details = document.getElementById("projectDetails").value.trim();
+
+      if (!name || !service) {
+        alert("Please enter your name and select a service.");
+        return null;
+      }
+
+      return (
+        "Hello KKPPZZ Apps!\n\n" +
+        "I would like to enquire about a project.\n\n" +
+        "Name: " + name + "\n" +
+        "Business / Brand: " + (business || "Not provided") + "\n" +
+        "Service Required: " + service + "\n" +
+        "Contact Number: " + (phone || "Not provided") + "\n" +
+        "Project Details: " + (details || "Not provided") +
+        "\n\nLooking forward to discussing this project."
+      );
+
+    }
+
+
+    // WHATSAPP ENQUIRY
+    document.getElementById("inquiryForm").addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (!this.reportValidity()) {
+        return;
+      }
+
+      const message = getEnquiryDetails();
+
+      if (!message) {
+        return;
+      }
+
+      const whatsappURL =
+        "https://wa.me/918305744074?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+
+    });
+
+
+    // EMAIL ENQUIRY
+    document.getElementById("emailEnquiry").addEventListener("click", function () {
+
+      const form = document.getElementById("inquiryForm");
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const message = getEnquiryDetails();
+
+      if (!message) {
+        return;
+      }
+
+      const subject = encodeURIComponent("New Project Enquiry - KKPPZZ Apps");
+      const body = encodeURIComponent(message);
+
+      const emailURL =
+        "mailto:kkppzz.apps@gmail.com?subject=" + subject + "&body=" + body;
+
+      window.location.href = emailURL;
+
+    });
+
+  </script>
 
 </body>
 </html>
